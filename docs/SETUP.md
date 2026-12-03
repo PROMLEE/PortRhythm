@@ -147,7 +147,7 @@ pnpm build:web
 pnpm --dir apps/web exec node --test tests/kis-quote-values.test.mjs tests/client-session.test.mjs
 ```
 
-루트 `pnpm test`는 현재 TODO 안내를 출력하는 초기 스크립트입니다. 전체 테스트가 통과했다는 근거로 사용하지 않습니다. 위 KIS 테스트도 해당 응답 계산만 검증하며 인증·DB·UI 전체 검증을 대신하지 않습니다.
+루트 `pnpm test`는 `pnpm --dir ./apps/web test`를 실행합니다. 위 KIS 테스트도 해당 응답 계산만 검증하며 인증·DB·UI 전체 검증을 대신하지 않습니다.
 
 수동 검수는 서로 다른 테스트 사용자 간 데이터 분리, 소셜 로그인, OCR 저장 전 검토, 수량·매입단가·자산 이름 저장, 일간 손익, 배정과 리밸런싱, 모바일 내비게이션을 포함합니다.
 
@@ -167,7 +167,7 @@ pnpm --dir apps/web exec node --test tests/kis-quote-values.test.mjs tests/clien
 
 ## 10. 문서와 캡처 갱신
 
-실제 동작을 확인한 뒤 [사용자 설명서](USER_GUIDE.md), [기능 기준](FEATURES.md), [FAQ](FAQ.md)를 함께 갱신합니다. 캡처는 운영 자격 증명이나 개인 계좌 대신 QA 데이터로 촬영하고, 문서용 파일만 `docs/screenshots`에 보관합니다. 캡처의 데이터가 저장돼 있는 환경을 그대로 공유하지 않습니다.
+실제 동작을 확인한 뒤 [사용자 설명서](USER_GUIDE.md)와 [기능 기준](FEATURES.md)을 함께 갱신합니다. 캡처는 운영 자격 증명이나 개인 계좌 대신 QA 데이터로 촬영하고, 문서용 파일만 `docs/screenshots`에 보관합니다. 캡처의 데이터가 저장돼 있는 환경을 그대로 공유하지 않습니다.
 
 ### 모바일 세션 복귀 점검
 

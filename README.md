@@ -27,12 +27,11 @@ PortRhythm은 국내·미국 주식, 가상자산, 현금의 보유 현황을 �
 
 | 문서 | 내용 |
 | --- | --- |
-| [문서 홈](docs/README.md) | 전체 안내와 실제 화면 갤러리 |
 | [사용자 설명서](docs/USER_GUIDE.md) | 처음 설정부터 자산 수정·리밸런싱까지 |
 | [기능과 계산 기준](docs/FEATURES.md) | 손익·비중 계산, 데이터 출처, 지원 범위 |
-| [자주 묻는 질문](docs/FAQ.md) | 수정 위치, 환율, 일간 손익, 로그인 문제 |
 | [개발·배포 안내](docs/SETUP.md) | 환경 변수, 인증·DB 구성, Vercel 배포 |
-| [홍보글 모음](docs/PROMOTION.md) | 서비스 소개글, 짧은 소개, SNS 문구 |
+| [공지 푸시 알림과 홈 화면 설치](docs/PUSH_NOTIFICATIONS.md) | 알림 설정, 홈 화면 설치, 발송 구성 |
+| [메리츠 잔고 불러오기](docs/MERITZ_IMPORT.md) | 메리츠 계좌 동기화와 연결 |
 
 ## 로컬 실행
 
@@ -59,10 +58,10 @@ apps/web/       Next.js 화면과 서버 API
 apps/api/       별도 API 앱을 위한 초기 공간
 packages/      도메인 패키지 공간
 sql/           PostgreSQL 스키마와 변경 SQL
-docs/          설명서·기능 안내·홍보글·실제 캡처
+docs/          설명서·기능 안내·실제 캡처
 harness/       저장소 운영 도구
 ```
 
 현재 실행되는 서비스의 화면·인증·API는 `apps/web`에 있습니다. React, TypeScript, Next.js, PostgreSQL, Tesseract.js, Three.js를 사용합니다. 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard) v1.3.9의 가변 다이나믹 서브셋을 자체 제공하며, 화면에 필요한 문자 묶음만 로드합니다. 라이선스는 [Pretendard-LICENSE.txt](apps/web/public/fonts/Pretendard-LICENSE.txt)에 포함돼 있습니다.
 
-문서 기준일: **2026-10-08**. 캡처 조건은 [캡처 안내](docs/screenshots/README.md)를 참고하세요.
+문서 기준일: **2026-10-10**.
