@@ -10,10 +10,11 @@ type User = {
   provider: string;
   joined_at: string;
   last_login_at: string | null;
+  last_activity_at: string | null;
   is_admin: boolean;
 };
 type Data = {
-  stats: { users: number; recent_logins: number; published: number };
+  stats: { users: number; recent_active: number; published: number };
   users: User[];
   totalUsers: number;
   page: number;
@@ -193,8 +194,8 @@ export default function AdminConsole() {
             <strong>{data.stats.users}명</strong>
           </div>
           <div>
-            <span>최근 30일 로그인</span>
-            <strong>{data.stats.recent_logins}명</strong>
+            <span>최근 30일 활동</span>
+            <strong>{data.stats.recent_active}명</strong>
           </div>
           <div>
             <span>게시 중인 공지</span>
@@ -496,7 +497,8 @@ export default function AdminConsole() {
                                 : u.provider}
                         </p>
                         <small>
-                          서비스 등록 {date(u.joined_at)} · 최근 로그인{" "}
+                          서비스 등록 {date(u.joined_at)} · 최근 활동{" "}
+                          {date(u.last_activity_at)} · 마지막 로그인{" "}
                           {date(u.last_login_at)}
                         </small>
                         <small className={styles.userId}>{u.user_id}</small>
