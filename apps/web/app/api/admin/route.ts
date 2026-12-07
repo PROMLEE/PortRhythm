@@ -2,6 +2,24 @@ import { NextResponse } from "next/server";
 import { adminAccess } from "../../../lib/admin";
 import { db } from "../../../lib/db";
 export const runtime = "nodejs";
+// User-driven activity timestamps per table. Quote caches, token caches and
+// automated sync/notification columns are intentionally excluded.
+const ACTIVITY_SOURCES: [string, string][] = [
+  ["portfolio.holdings", "greatest(x.created_at, x.updated_at)"],
+  ["portfolio.accounts", "greatest(x.created_at, x.updated_at)"],
+  ["portfolio.manual_assets", "x.updated_at"],
+  ["portfolio.crypto_assets", "x.created_at"],
+  ["portfolio.cash_flows", "x.created_at"],
+  ["portfolio.cash_transfers", "x.created_at"],
+  ["portfolio.rebalance_runs", "greatest(x.created_at, x.ended_at)"],
+  ["portfolio.snapshot_events", "x.captured_at"],
+];
+// `alias` must be a portfolio.members row alias with a user_id column.
+const lastActivitySql = (alias: string) =>
+  `greatest(${alias}.last_login_at, ${ACTIVITY_SOURCES.map(
+    ([table, at]) =>
+      `(select max(${at}) from ${table} x where x.user_id=${alias}.user_id)`,
+  ).join(", ")})`;
 export async function GET(request: Request) {
   try {
     const access = await adminAccess();
@@ -15,10 +33,10 @@ export async function GET(request: Request) {
     const pattern = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
     const [stats, users, count, announcements, events] = await Promise.all([
       db().query(
-        `select count(*)::int as users, count(*) filter (where last_login_at >= now()-interval '30 days')::int as recent_logins, (select count(*)::int from portfolio.announcements where status='published' and (starts_at is null or starts_at<=now()) and (ends_at is null or ends_at>now())) as published from portfolio.members`,
+        `select count(*)::int as users, count(*) filter (where s.last_activity_at >= now()-interval '30 days')::int as recent_active, (select count(*)::int from portfolio.announcements where status='published' and (starts_at is null or starts_at<=now()) and (ends_at is null or ends_at>now())) as published from (select ${lastActivitySql("m")} as last_activity_at from portfolio.members m) s`,
       ),
       db().query(
-        `select m.user_id, u.nickname, u."oauthProvider" as provider, m.joined_at, m.last_login_at, m.is_admin from portfolio.members m join public."User" u on u."userId"=m.user_id where u.nickname ilike $1 or m.user_id ilike $1 order by m.joined_at desc,m.user_id limit 30 offset $2`,
+        `select m.user_id, u.nickname, u."oauthProvider" as provider, m.joined_at, m.last_login_at, ${lastActivitySql("m")} as last_activity_at, m.is_admin from portfolio.members m join public."User" u on u."userId"=m.user_id where u.nickname ilike $1 or m.user_id ilike $1 order by m.joined_at desc,m.user_id limit 30 offset $2`,
         [pattern, (Math.floor(page) - 1) * 30],
       ),
       db().query(
